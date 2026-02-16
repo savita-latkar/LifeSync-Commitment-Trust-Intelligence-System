@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Trust History</title>
+</head>
+<body>
+<h2>Trust History</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>Reason</th>
+            <th>Score Change</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="h : ${history}">
+            <td th:text="${h.action}">Action</td>
+            <td th:text="${h.reason}">Reason</td>
+            <td th:text="${h.scoreChange}">0</td>
+            <td th:text="${h.actionDate}">Date</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(history)}">
+            <td colspan="4">No trust history yet</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

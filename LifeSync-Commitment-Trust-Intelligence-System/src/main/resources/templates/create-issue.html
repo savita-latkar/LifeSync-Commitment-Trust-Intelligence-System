@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Issue</title>
+</head>
+<body>
+
+<h2>Create Issue</h2>
+
+<form th:action="@{/issues}" th:object="${issue}" method="post">
+
+
+    Title:
+    <input type="text" th:field="*{title}" required/><br/><br/>
+
+    Description:
+    <textarea th:field="*{description}"></textarea><br/><br/>
+
+    Priority:
+    <select th:field="*{priority}">
+        <option value="">-- Select Priority --</option>
+        <option th:each="p : ${T(com.lifesync.trustsystem.enums.Priority).values()}"
+                th:value="${p}"
+                th:text="${p}">
+        </option>
+    </select><br/><br/>
+
+    Deadline:
+    <input type="date" th:field="*{deadline}" required/><br/><br/>
+
+    <button type="submit">Submit</button>
+</form>
+
+
+</body>
+</html>
